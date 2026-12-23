@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Tool DATA_SMS</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#1f2328; --muted:#6b7280; --accent:#2563eb; --border:#d1d5db; --ok:#16a34a; --warn:#dc2626; --pend:#d97706; --code:#eef1f5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1115; --card:#1a1d24; --text:#e5e7eb; --muted:#9ca3af; --accent:#3b82f6; --border:#2d323c; --ok:#22c55e; --warn:#f87171; --pend:#fbbf24; --code:#12151b; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:1000px; margin:0 auto; padding:20px 16px 40px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:16px; line-height:1.5; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+  .tab { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 14px; cursor:pointer; font-size:14px; }
+  .tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .panel { display:none; } .panel.active { display:block; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:14px; }
+  .card h3 { margin:0 0 10px; font-size:15px; }
+  label { display:block; font-weight:600; margin-bottom:6px; font-size:13px; }
+  textarea, input, select { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px; font-family:ui-monospace,Consolas,monospace; font-size:13px; }
+  textarea { min-height:130px; resize:vertical; }
+  pre { background:var(--code); border:1px solid var(--border); border-radius:8px; padding:10px; margin:0; white-space:pre-wrap; word-break:break-all; font-family:ui-monospace,Consolas,monospace; font-size:13px; min-height:40px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-size:13px; cursor:pointer; }
+  button.sec { background:transparent; color:var(--text); border:1px solid var(--border); }
+  .info { color:var(--muted); font-size:13px; }
+  .ok { color:var(--ok); font-size:13px; }
+  .warn { color:var(--warn); font-size:13px; font-weight:600; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { padding:7px 14px; border-radius:20px; border:1px solid var(--border); background:var(--bg); cursor:pointer; font-size:13px; color:var(--text); }
+  .chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .tw { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td, th { border-bottom:1px solid var(--border); padding:7px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  td.c { font-family:ui-monospace,Consolas,monospace; font-weight:600; white-space:nowrap; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .b-ok { background:color-mix(in srgb, var(--ok) 18%, transparent); color:var(--ok); }
+  .b-pend { background:color-mix(in srgb, var(--pend) 20%, transparent); color:var(--pend); }
+  .b-fail { background:color-mix(in srgb, var(--warn) 18%, transparent); color:var(--warn); }
+  .b-sys { background:color-mix(in srgb, var(--muted) 20%, transparent); color:var(--muted); }
+  .result { margin-top:10px; }
+  .note p, .note li { font-size:14px; line-height:1.55; }
+  .note ol, .note ul { margin:0; padding-left:20px; }
+  .note table { margin-top:4px; }
+  a { color:var(--accent); }
+  code { font-family:ui-monospace,Consolas,monospace; background:var(--code); padding:1px 5px; border-radius:4px; font-size:12.5px; }
+  .pkgs { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px; }
+  .pkgs label { display:flex; align-items:center; gap:6px; font-weight:400; margin:0; padding:6px 8px; border:1px solid var(--border); border-radius:8px; background:var(--bg); cursor:pointer; }
+  .pkgs input { width:auto; }
+  .chk { display:flex; align-items:center; gap:6px; font-weight:400; margin-top:10px; }
+  .chk input { width:auto; }
+  .chkrow { display:flex; gap:16px; flex-wrap:wrap; }
+  .hide { display:none !important; }
+  @media (max-width:600px){ .grid, .grid3 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SQL Tool – DATA_SMS</h1>
+  <div class="sub">DATA_SMS: giao dịch · ACCOUNTS: tài khoản KH · PACKAGE_TELCO: gói cước · Telco: VIETTEL, GPC (Vinaphone), VMS (Mobifone), VNM (Vietnamobile)<br>
+  Index trên DATA_SMS: <code>id</code>, <code>account_id</code>, <code>api_request_id</code>, <code>approved</code>, <code>time_schedule</code>. Tool luôn lọc <code>time_schedule</code> theo khoảng (&gt;= / &lt;) để dùng được index.</div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="t1">1. Tra cứu giao dịch</button>
+    <button class="tab" data-tab="t2">2. Update trạng thái</button>
+    <button class="tab" data-tab="t3">3. Kiểm tra pending</button>
+    <button class="tab" data-tab="t4">4. Giao dịch NULL</button>
+    <button class="tab" data-tab="t5">5. Tổng quan ngày</button>
+    <button class="tab" data-tab="t6">6. Tra mã lỗi</button>
+    <button class="tab" data-tab="t7">7. Ghi chú nghiệp vụ</button>
+    <button class="tab" data-tab="t8">8. Tiền nạp &amp; chuyển luồng</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <section class="panel active" id="t1">
+    <div class="card">
+      <label for="inp1">Dán tin nhắn khách hàng (lấy số sau dấu _ cuối mỗi dòng)</label>
+      <textarea id="inp1" placeholder="'PY261104000017266_951993141&#10;'PY261104105447955_952214476"></textarea>
+      <div class="row"><button class="sec" id="clear1">Xóa</button><span class="info" id="count1"></span></div>
+    </div>
+    <div class="card">
+      <h3>Lệnh SELECT</h3>
+      <pre id="out1"></pre>
+      <div class="row"><button data-copy="out1">Copy SQL</button><span class="ok"></span></div>
+    </div>
+    <div class="card">
+      <h3>Giải nghĩa nhanh kết quả</h3>
+      <div class="info" style="margin-bottom:8px">Sau khi chạy SQL, chọn nhà mạng, loại giao dịch (cột TYPE) và nhập dlvr_status để biết giao dịch thành công, pending hay thất bại.</div>
+      <div class="grid3">
+        <select id="qTelco">
+          <option value="VIETTEL">Viettel</option>
+          <option value="GPC">Vinaphone (GPC)</option>
+          <option value="VMS">Mobifone (VMS)</option>
+          <option value="VNM">Vietnamobile (VNM)</option>
+        </select>
+        <select id="qType">
+          <option value="DATA_SPONSOR_API">DATA_SPONSOR_API</option>
+          <option value="TOPUP">TOPUP DIEN THOAI</option>
+        </select>
+        <input id="qCode" placeholder="dlvr_status, ví dụ 57">
+      </div>
+      <div class="result" id="qOut"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section class="panel" id="t2">
+    <div class="card">
+      <label>Nhà mạng</label>
+      <div class="chips" id="telco2">
+        <button class="chip active" data-v="GPC">Vinaphone</button>
+        <button class="chip" data-v="VIETTEL">Viettel</button>
+        <button class="chip" data-v="VMS">Mobifone</button>
+      </div>
+      <label style="margin-top:12px">Kết quả update</label>
+      <div class="chips" id="kind2">
+        <button class="chip active" data-v="fail">Thất bại</button>
+        <button class="chip" data-v="ok">Thành công</button>
+      </div>
+      <label for="fail2" style="margin-top:12px">Trạng thái update thành</label>
+      <select id="fail2"></select>
+      <div class="info" style="margin-top:6px">Mặc định là mã thất bại chuẩn của từng nhà mạng. Có thể đổi sang mã thất bại khác trong tài liệu.</div>
+    </div>
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="col2">Update theo cột</label>
+          <select id="col2">
+            <option value="id">id</option>
+            <option value="api_request_id">api_request_id</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button class="sec" id="fromT1" style="width:100%">Lấy ID từ tab Tra cứu</button>
+        </div>
+      </div>
+      <label for="inp2" style="margin-top:10px">Danh sách ID (mỗi dòng 1 ID, hoặc cách nhau bởi dấu phẩy / khoảng trắng)</label>
+      <textarea id="inp2" placeholder="12345678&#10;12345679"></textarea>
+      <label style="font-weight:400;margin-top:8px"><input type="checkbox" id="safe2" checked style="width:auto"> Chỉ update giao dịch đang pending (thêm điều kiện dlvr_status IN mã pending)</label>
+      <div class="row"><span class="info" id="count2"></span></div>
+    </div>
+    <div class="card">
+      <h3>Lệnh kiểm tra trước khi update</h3>
+      <pre id="pre2"></pre>
+      <div class="row"><button data-copy="pre2">Copy SQL</button><span class="ok"></span></div>
+    </div>
+    <div class="card">
+      <h3>Lệnh UPDATE</h3>
+      <pre id="out2"></pre>
+      <div class="row"><button data-copy="out2">Copy SQL</button><span class="ok"></span></div>
+      <div class="warn" id="warn2" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="panel" id="t3">
+    <div class="card">
+      <label>Nhà mạng</label>
+      <div class="chips" id="telco3">
+        <button class="chip active" data-v="VIETTEL">Viettel</button>
+        <button class="chip" data-v="GPC">Vinaphone (GPC)</button>
+        <button class="chip" data-v="VMS">Mobifone (VMS)</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Lệnh kiểm tra pending</h3>
+      <pre id="out3"></pre>
+      <div class="row"><button data-copy="out3">Copy SQL</button><span class="ok"></span></div>
+    </div>
+    <div class="card">
+      <h3>Mã pending của nhà mạng này</h3>
+      <div class="tw"><table id="pendTbl"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section class="panel" id="t4">
+    <div class="card">
+      <h3>Giao dịch có code_receive NULL</h3>
+      <pre id="out4">SELECT * FROM data_sms
+WHERE code_receive IS NULL
+ORDER BY id DESC</pre>
+      <div class="row"><button data-copy="out4">Copy SQL</button><span class="ok"></span></div>
+    </div>
+  </section>
+  <!-- TAB 5 -->
+  <section class="panel" id="t5">
+    <div class="card">
+      <div class="grid">
+        <div><label for="d5_from">Từ ngày</label><input type="date" id="d5_from"></div>
+        <div><label for="d5_to">Đến ngày</label><input type="date" id="d5_to"></div>
+      </div>
+      <div class="chkrow">
+        <label class="chk"><input type="checkbox" id="g5_fail"> Gộp các lý do "FAIL : ..." thành FAIL</label>
+        <label class="chk"><input type="checkbox" id="g5_partner"> Tách theo partner_name</label>
+      </div>
+      <div class="warn" id="warn5" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h3>Tỷ lệ thành công theo nhà mạng (DATA_SPONSOR_API)</h3>
+      <pre id="rate5"></pre>
+      <div class="row"><button data-copy="rate5">Copy SQL</button><span class="ok"></span></div>
+    </div>
+    <div class="card">
+      <h3>Chi tiết theo telco, type, dlvr_status, code_receive</h3>
+      <pre id="out5"></pre>
+      <div class="row"><button data-copy="out5">Copy SQL</button><span class="ok"></span></div>
+    </div>
+  </section>
+
+  <!-- TAB 6 -->
+  <section class="panel" id="t6">
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="eTelco">Bảng mã</label>
+          <select id="eTelco">
+            <option value="VIETTEL">Viettel – mã topup</option>
+            <option value="GPC">Vinaphone – mã topup</option>
+            <option value="VMS">Mobifone – mã topup</option>
+            <option value="VNM">Vietnamobile – theo dữ liệu thực tế</option>
+            <option value="TOPUP">TOPUP DIEN THOAI (mọi nhà mạng)</option>
+            <option value="API">Mã trả về API AddData (Return)</option>
+            <option value="REPORT">Mã trả về API báo cáo</option>
+          </select>
+        </div>
+        <div>
+          <label for="eSearch">Tìm mã hoặc mô tả</label>
+          <input id="eSearch" placeholder="ví dụ 1503 hoặc timeout">
+        </div>
+      </div>
+      <div class="row">
+        <span class="badge b-ok">Thành công</span>
+        <span class="badge b-pend">Pending</span>
+        <span class="badge b-fail">Thất bại</span>
+        <span class="badge b-sys">Lỗi hệ thống</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tw"><table id="eTbl"></table></div>
+    </div>
+  </section>
+
+  <!-- TAB 7 -->
+  <section class="panel" id="t7">
+    <div class="card note">
+      <h3>1. Đầu vào (nhà cung cấp)</h3>
+      <table>
+        <tr><th>Mạng</th><th>Nguồn</th><th>Ghi chú</th></tr>
+        <tr><td><b>Viettel</b></td><td>Data wholesale</td><td>Gói <b>ST</b>: check trong <i>báo cáo cộng lưu lượng data</i>. Các gói còn lại: check trong <i>báo cáo đăng ký gói Addon</i></td></tr>
+        <tr><td><b>Vina</b></td><td>MyData</td><td></td></tr>
+        <tr><td><b>Mobi</b></td><td>MobiData Topup</td><td></td></tr>
+        <tr><td><b>Song Sáng</b></td><td>Đại lý cấp 1 của nhà mạng</td><td>Chạy cả Vietnamobile</td></tr>
+      </table>
+    </div>
+
+    <div class="card note">
+      <h3>2. Khách hàng (đầu ra)</h3>
+      <table>
+        <tr><th>Khách hàng</th><th>Mạng</th><th>Ghi chú</th></tr>
+        <tr><td><b>Payoo</b></td><td>Viettel, Vina, Mobi, VNM</td><td></td></tr>
+        <tr><td><b>BIDV</b></td><td>Tất cả các mạng</td><td></td></tr>
+        <tr><td><b>Seabank</b></td><td>Tất cả các mạng</td><td>Dùng API gọi danh sách gói cước sang Conek</td></tr>
+        <tr><td><b>Bắc Á</b></td><td>Tất cả các mạng</td><td></td></tr>
+        <tr><td><b>VNPT Epay</b></td><td>Viettel, Mobi</td><td><span class="badge b-fail">Đang dừng</span> vì Conek chưa chạy lại Mobi</td></tr>
+      </table>
+    </div>
+
+    <div class="card note">
+      <h3>3. Đối soát hằng ngày</h3>
+      <ol>
+        <li><b>Xem tổng quan</b> (tab 5), <b>cập nhật giao dịch</b> theo tài liệu mã lỗi (tab 2, 3, 6).</li>
+        <li><b>Đối soát đầu vào</b> với nhà cung cấp (Đạt hoặc Thịnh). Có thể tách theo <code>partner_name</code> ở tab 8.</li>
+        <li><b>Đối soát đầu ra:</b> Payoo → làm file gửi kế toán. BIDV, Seabank → đã có tool tự động. Đạt mail thủ công theo form.</li>
+      </ol>
+    </div>
+
+    <div class="card note">
+      <h3>4. Quy ước dữ liệu trong DATA_SMS</h3>
+      <table>
+        <tr><th>Cột</th><th>Ghi chú</th></tr>
+        <tr><td><code>dlvr_status</code></td><td>Kiểu VARCHAR2</td></tr>
+        <tr><td><code>code_receive</code></td><td><code>SUCCESS</code>, <code>FAIL</code>, <code>FAIL : &lt;lý do&gt;</code>, <code>PENDING</code></td></tr>
+        <tr><td><code>type</code></td><td><code>DATA_SPONSOR_API</code> (nạp data) · <code>TOPUP DIEN THOAI</code> (nạp tiền, dlvr_status 0 = thành công với mọi mạng)</td></tr>
+        <tr><td><code>time_schedule</code>, <code>time_receive</code></td><td>Chuỗi <code>YYYYMMDDHH24MISS</code>. Lọc bằng <code>&gt;= '20261116' AND &lt; '20261117'</code> để dùng index, không dùng <code>SUBSTR()</code></td></tr>
+        <tr><td><code>data_vol</code></td><td>= 0 là gói combo (TMDT, MXH). Với TOPUP DIEN THOAI, data_vol = mệnh giá</td></tr>
+        <tr><td><code>data_amt</code></td><td>Tiền <b>chưa chiết khấu</b></td></tr>
+        <tr><td><code>partner_name</code></td><td>Nhà cung cấp đã chạy giao dịch: SONG SANG, VIETTEL…</td></tr>
+        <tr><td><code>id</code> / <code>api_request_id</code></td><td>NUMBER / VARCHAR2 – cả hai đều có index</td></tr>
+      </table>
+    </div>
+
+    <div class="card note">
+      <h3>5. Nạp data thuê bao 11 số Viettel</h3>
+      <p>Nạp thủ công qua <b>Conek Data</b> (link nạp thủ công), hoặc nạp bằng API:</p>
+      <p><b>URL:</b> <code>https://api.conekdata.com/TopupDataConek2</code> · <b>Method:</b> POST</p>
+      <div class="warn" style="margin-bottom:10px">Thuê bao 11 số chỉ nạp được các gói: ST6G, ST8G, ST10G, ST12G, ST15G</div>
+      <div class="grid">
+        <div><label for="n_tran">tran_id</label><input id="n_tran" placeholder="id request"></div>
+        <div><label for="n_cp">cp_code</label><input id="n_cp" placeholder="account_id"></div>
+        <div><label for="n_phone">phone</label><input id="n_phone" placeholder="01697157122"></div>
+        <div><label for="n_scn">scenario</label><input id="n_scn" placeholder="Kịch bản"></div>
+        <div><label for="n_qty">Số lần cộng</label><input id="n_qty" value="1"></div>
+        <div><label for="n_pack">Gói</label>
+          <select id="n_pack"><option>ST6G</option><option>ST8G</option><option>ST10G</option><option>ST12G</option><option>ST15G</option></select>
+        </div>
+      </div>
+      <div class="info" style="margin-top:8px">Mật khẩu không lưu trong tool. Body để sẵn chỗ <code>MAT_KHAU_DA_MA_HOA</code>, bạn tự điền khi gọi API.</div>
+      <h3 style="margin-top:12px">Body JSON</h3>
+      <pre id="out6"></pre>
+      <div class="row"><button data-copy="out6">Copy body</button><span class="ok"></span></div>
+      <div class="warn" id="warn6" style="margin-top:6px"></div>
+    </div>
+
+    <div class="card note">
+      <h3>6. Chính sách gói &amp; tính tiền nạp</h3>
+      <ul>
+        <li>Theo danh sách gói cước (bảng <code>PACKAGE_TELCO</code>).</li>
+        <li>Sản lượng phát sinh trong ngày cao nhất vào <b>đầu ngày, 6h–9h</b>.</li>
+        <li>Trong tháng, sản lượng cao khoảng <b>ngày 10–20</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card note">
+      <h3>7. Cổng tương ứng với partner_name</h3>
+      <table>
+        <tr><th>Partner</th><th>Cổng</th><th>Tài khoản</th></tr>
+        <tr><td><b>VIETTEL</b></td><td><a href="https://datasponsor.viettel.vn/" target="_blank" rel="noopener">datasponsor.viettel.vn</a></td><td></td></tr>
+        <tr><td><b>GPC 2</b></td><td><a href="http://mydata.com.vn/" target="_blank" rel="noopener">mydata.com.vn</a></td><td></td></tr>
+        <tr><td><b>SONG SANG</b> – Vina</td><td><a href="https://agtelecom.ssmedia.vn/" target="_blank" rel="noopener">agtelecom.ssmedia.vn</a></td><td><code>CONEK</code></td></tr>
+        <tr><td><b>SONG SANG</b> – Viettel, Mobi, Vietnamobile</td><td><a href="https://agtelecom.ssmedia.vn/" target="_blank" rel="noopener">agtelecom.ssmedia.vn</a></td><td><code>CONEK1</code></td></tr>
+      </table>
+      <div class="info" style="margin-top:8px">Các giá trị partner_name đang có trong package_telco: SONG SANG, VIETTEL, VMS, IRIS, IRIS COMBO, (null).</div>
+    </div>
+  </section>
+
+  <!-- TAB 8 -->
+  <section class="panel" id="t8">
+    <div class="card">
+      <h3>Dự tính / đối soát tiền nạp</h3>
+      <div class="info" style="margin-bottom:10px">Tiền trong DB (<code>data_amt</code>) là tiền <b>chưa chiết khấu</b>. Để dự trù, tính cả giao dịch thất bại và thành công.</div>
+      <div class="grid">
+        <div><label for="s_telco">Nhà mạng</label>
+          <select id="s_telco"><option value="">Tất cả</option><option value="VIETTEL" selected>Viettel</option><option value="GPC">Vinaphone (GPC)</option><option value="VMS">Mobifone (VMS)</option><option value="VNM">Vietnamobile (VNM)</option></select></div>
+        <div><label for="s_type">Loại giao dịch</label>
+          <select id="s_type"><option value="DATA_SPONSOR_API">DATA_SPONSOR_API (nạp data)</option><option value="TOPUP DIEN THOAI">TOPUP DIEN THOAI</option><option value="">Tất cả</option></select></div>
+        <div><label for="s_partner">Nhà cung cấp (partner_name)</label>
+          <select id="s_partner"><option value="">Tất cả</option><option>SONG SANG</option><option>VIETTEL</option><option>VMS</option><option>IRIS</option><option>IRIS COMBO</option></select></div>
+        <div><label for="s_status">Trạng thái</label>
+          <select id="s_status"><option value="">Tất cả (dự trù)</option><option value="ok">Chỉ SUCCESS (đối soát)</option><option value="notok">Chưa thành công</option></select></div>
+        <div><label for="s_gran">Thời gian tính theo</label>
+          <select id="s_gran"><option value="day">Ngày</option><option value="hour">Giờ</option></select></div>
+        <div></div>
+        <div><label for="s_from">Từ</label><input type="datetime-local" id="s_from"></div>
+        <div><label for="s_to">Đến (tính cả giờ/ngày này)</label><input type="datetime-local" id="s_to"></div>
+      </div>
+      <label style="margin-top:12px">Tách theo</label>
+      <div class="chkrow">
+        <label class="chk" style="margin-top:0"><input type="checkbox" id="sg_time"> Ngày / giờ</label>
+        <label class="chk" style="margin-top:0"><input type="checkbox" id="sg_telco"> Nhà mạng</label>
+        <label class="chk" style="margin-top:0"><input type="checkbox" id="sg_partner"> Nhà cung cấp</label>
+        <label class="chk" style="margin-top:0"><input type="checkbox" id="sg_pkg"> Gói cước</label>
+      </div>
+      <pre id="out7a" style="margin-top:10px"></pre>
+      <div class="row"><button data-copy="out7a">Copy SQL</button><span class="ok"></span></div>
+      <div class="warn" id="s_warn" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h3>Chọn gói Viettel (dùng cho các lệnh bên dưới)</h3>
+      <div class="info" style="margin-bottom:10px">Nhóm gói DW / 5G chạy bằng Viettel hoặc Song Sáng tùy chỉ đạo từng thời điểm trong tháng. Số nhỏ bên cạnh là ID trong <code>package_telco</code>.</div>
+      <div class="pkgs" id="pkgs7"></div>
+      <div class="row">
+        <button class="sec" id="pkAll">Chọn cả 11 gói</button>
+        <button class="sec" id="pkNight">Bộ 3 gói 12h–6h sáng (5G15DW, 5G36DW, DW165)</button>
+        <button class="sec" id="pkNone">Bỏ chọn</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Chuyển luồng nhà cung cấp (package_telco.partner_name)</h3>
+      <label>Chuyển sang</label>
+      <div class="chips" id="target7">
+        <button class="chip active" data-v="SONG SANG">SONG SANG</button>
+        <button class="chip" data-v="VIETTEL">VIETTEL</button>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <div><label for="editUser7">edit_user (không bắt buộc)</label><input id="editUser7" placeholder="để trống thì giữ nguyên"></div>
+      </div>
+      <div class="info" style="margin:8px 0 10px">Theo ghi chú: từ 12h đến 6h sáng chuyển luồng chạy mạng Viettel qua nhà cung cấp VIETTEL (bộ 3 gói ở trên).</div>
+      <h3>Bước 1 – Xem trạng thái hiện tại</h3>
+      <pre id="pre7b"></pre>
+      <div class="row"><button data-copy="pre7b">Copy SQL</button><span class="ok"></span></div>
+      <h3 style="margin-top:12px">Bước 2 – Lệnh UPDATE</h3>
+      <pre id="out7b"></pre>
+      <div class="row"><button data-copy="out7b">Copy SQL</button><span class="ok"></span></div>
+      <div class="warn" id="w7b" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h3>Kiểm tra luồng đã chạy: giao dịch theo giờ, gói, nhà cung cấp</h3>
+      <div class="grid"><div><label for="c_date">Ngày</label><input type="date" id="c_date"></div></div>
+      <pre id="out7c" style="margin-top:10px"></pre>
+      <div class="row"><button data-copy="out7c">Copy SQL</button><span class="ok"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>Tỷ lệ lỗi theo gói (trong ngày)</h3>
+      <div class="grid">
+        <div><label for="f_telco">Nhà mạng</label>
+          <select id="f_telco"><option value="VIETTEL">Viettel</option><option value="GPC">Vinaphone (GPC)</option><option value="VMS">Mobifone (VMS)</option><option value="VNM">Vietnamobile (VNM)</option></select></div>
+        <div><label for="f_date">Ngày</label><input type="date" id="f_date"></div>
+      </div>
+      <div class="chkrow">
+        <label class="chk"><input type="checkbox" id="f_vol" checked> Bỏ gói combo (<code>data_vol = 0</code>: TMDT, MXH)</label>
+        <label class="chk"><input type="checkbox" id="f_partner"> Tách theo nhà cung cấp</label>
+      </div>
+      <div class="info" style="margin-top:6px">Chưa thành công = mọi dòng có code_receive khác SUCCESS, kể cả NULL. Chỉ tính DATA_SPONSOR_API.</div>
+      <pre id="out7d" style="margin-top:10px"></pre>
+      <div class="row"><button data-copy="out7d">Copy SQL</button><span class="ok"></span></div>
+    </div>
+
+    <div class="card note">
+      <h3>Danh sách gói cước Viettel đang chạy</h3>
+      <table>
+        <tr><th>Gói cước</th><th>Nhà cung cấp</th></tr>
+        <tr><td><code>DW6H</code> <code>DW8</code> <code>DW12</code> <code>DW20</code> <code>DW36</code> <code>DW110</code> <code>DW145</code> <code>DW165</code> <code>5G36DW</code> <code>5G85DW</code> <code>5G15DW</code></td><td>Viettel hoặc Song Sáng, tùy chỉ đạo thời điểm trong tháng</td></tr>
+        <tr><td><code>ST6G</code> <code>ST8G</code> <code>ST10G</code> <code>ST12G</code> <code>ST15G</code></td><td>Chỉ Viettel (VTT)</td></tr>
+        <tr><td><code>V90C_TMDT</code> <code>1N_TMDT</code> <code>3N_TMDT</code> <code>7N_TMDT</code> <code>MXH150S</code> <code>MXH180S</code></td><td>Chỉ Song Sáng (gói combo, data_vol = 0)</td></tr>
+        <tr><td><code>Viettel 30.000</code> <code>Viettel 50.000</code> <code>Viettel 100.000</code>…</td><td>TOPUP DIEN THOAI (nạp tiền)</td></tr>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const TIME = "to_char(sysdate, 'YYYYMMDDHH24MISS')";
+const esc = s => String(s).replace(/'/g, "''");
+const uniq = a => [...new Set(a)];
+const html = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const q = s => `'${esc(s)}'`;
+const DS = "type = 'DATA_SPONSOR_API'";
+const COLS = 'id, phone, telco, type, package_name, data_amt, time_schedule, time_receive,\n       dlvr_status, code_receive, api_request_id, send_request_id, partner_name, account_id';
+
+// ===== Bảng mã theo tài liệu Conek Data Sponsor v2.8 + dữ liệu thực tế =====
+// t: ok | pend | fail | sys
+const SYS = [
+  ['17','CANNOT READ DATA','sys'], ['17000','TELCO SYSTEM BUSY','sys'], ['15','CANNOT FOUND DATA','sys'],
+  ['-120','System exception','sys'], ['-110','Invalid input','sys'], ['-112','Data not found','sys'], ['-111','Password invalid','sys'],
+];
+const CODES = {
+  VIETTEL: [
+    ['1','SUCCESS','ok'], ['50','DATA_CODE_INVALID','fail'], ['51','MSISDN_INVALID','fail'], ['52','SYSTEM_ERR','fail'],
+    ['53','BAD_REQUEST','fail'], ['54','BLOCKED_REQUEST','fail'], ['55','AUTHEN_FAIL','fail'], ['56','DUPLICATE','fail'],
+    ['57','TIMEOUT_REQ','pend'], ['58','FAIL','fail'], ['59','UNKNOW_RESULT','pend'], ['0','Chưa có kết quả (chỉ với DATA_SPONSOR_API)','pend'],
+    ...SYS,
+  ],
+  GPC: [
+    ['0','SUCCESS','ok'], ['201','USERNAME(CP_CODE) INVALID','fail'], ['204','Lỗi gửi tin, vui lòng thử lại','pend'],
+    ['206','Số điện thoại không hợp lệ','fail'], ['403','Có lỗi xảy ra','fail'], ['205','Thuê bao không sử dụng dịch vụ 3G/4G','fail'],
+    ['110','Lỗi gửi tin, vui lòng liên hệ quản trị viên','pend'], ['202','Mã gói không chính xác','fail'],
+    ['111','Mã đơn hàng không hợp lệ','fail'], ['203','TransID đã tồn tại','fail'], ['404','Sai định dạng đầu vào','fail'],
+    ['100','Lỗi gửi tin, vui lòng thử lại','pend'], ['101','Lỗi gửi tin, vui lòng thử lại','pend'],
+    ['102','Lỗi gửi tin, vui lòng thử lại','pend'], ['103','Lỗi gửi tin, vui lòng thử lại','pend'],
+    ['1400','Lỗi hệ thống cộng data','pend'], ['1401','Lỗi hệ thống cộng data','pend'], ['1409','Lỗi hệ thống cộng data','pend'],
+    ['1416','Lỗi hệ thống cộng data','pend'], ['1500','Lỗi hệ thống cộng data','pend'], ['1503','Lỗi hệ thống cộng data','pend'],
+    ...SYS,
+  ],
+  VMS: [
+    ['1','SUCCESS','ok'], ['99','Lỗi gửi tin, vui lòng thử lại','pend'], ['1000','Lỗi gửi tin, vui lòng liên hệ quản trị viên','pend'],
+    ['1001','Lỗi gửi tin, liên hệ quản trị viên / Gói cước đang bảo trì, dùng gói khác','pend'],
+    ['1002','Số điện thoại không hợp lệ','fail'], ['1003','Số điện thoại đang tồn tại 1 gói data khác, không thể topup','fail'],
+    ...Array.from({length:12}, (_, i) => [String(i + 2), 'Lỗi gửi tin, vui lòng liên hệ quản trị viên', 'pend']),
+    ['15','Topup không thành công','fail'], ['100','Vượt quá thời gian xử lý của 1 giao dịch','fail'],
+    ['153','Không tồn tại gói DataQT','fail'], ['404','Không tìm thấy thông tin yêu cầu','fail'],
+    ['1501','Có lỗi trong quá trình topup data, hãy thử lại giao dịch','pend'],
+    ['1502','Số điện thoại đang tồn tại 1 gói data khác, không thể topup','fail'],
+    ['16005','Số điện thoại đang tồn tại 1 gói data khác, không thể topup','fail'],
+    ['1503','Gói cước vẫn còn hạn. Hủy gói hiện hữu rồi topup lại','fail'],
+    ['1504','Gói topup đang bị lỗi, báo quản trị hệ thống','pend'],
+    ['1505','Thuê bao bị chặn một chiều bởi MobiFone, liên hệ 9090','fail'],
+    ['1506','Giao dịch không hoàn thành, thực hiện lại với request id khác','fail'],
+    ['1507','Thuê bao đang trong luồng hủy dịch vụ chưa hoàn thành (KT ALL / 9090)','fail'],
+    ['1508','Số thuê bao không hợp lệ','fail'], ['16001','Thuê bao chưa đăng ký GPRS','fail'],
+    ['16004','Thuê bao không tồn tại hoặc không thuộc mạng MobiFone','fail'], ['16007','Thuê bao đang bị khóa nạp data','fail'],
+    ['-1','MobiFone: Có lỗi xảy ra trong quá trình xử lý','pend'], ['5004','Thẻ đã được sử dụng','fail'],
+    ...SYS.filter(x => x[0] !== '15'),
+  ],
+  VNM: [
+    ['1','SUCCESS','ok'], ['58','FAIL','fail'],
+  ],
+  TOPUP: [
+    ['0','SUCCESS (nạp tiền điện thoại, mọi nhà mạng)','ok'],
+  ],
+  API: [
+    ['0','SUCCESS','ok'], ['1','SYSTEM EXCEPTION','fail'], ['2','INVALID INPUT','fail'], ['3','USERNAME(CP_CODE) INVALID','fail'],
+    ['4','PASSWORD INVALID','fail'], ['5','ACCOUNT IS NOT ACTIVED','fail'], ['6','MOBILE NUMBER INVALID','fail'],
+    ['7','DATA PACKAGE NOT EXISTING','fail'], ['8','BRAND NAME IS NOT ACTIVED','fail'], ['9','OVER QUOTA','fail'],
+    ['10','REQUEST_ID IS DUPLICATED','fail'], ['11','INPUT VALUE IS NOT NUMBER','fail'], ['12','DUPPLICATED_REQUEST','fail'],
+    ['13','IP NOT FOUND','fail'], ['14','TELCO CODE IS INVALID','fail'], ['-1','UNKNOW ERROR','fail'], ['-2','SQL ERROR','fail'],
+  ],
+  REPORT: [
+    ['0','Thành công','ok'], ['1','Thành công (Viettel, MobiFone)','ok'], ['-110','Invalid input','fail'],
+    ['-111','Password invalid','fail'], ['-112','Data not found','fail'], ['-120','System exception','fail'],
+  ],
+};
+const TELCOS = ['VIETTEL','GPC','VMS','VNM'];
+const TELCO_NAME = { VIETTEL:'Viettel', GPC:'Vinaphone', VMS:'Mobifone', VNM:'Vietnamobile', ALL:'Tất cả' };
+const BADGE = { ok:['b-ok','Thành công'], pend:['b-pend','Pending'], fail:['b-fail','Thất bại'], sys:['b-sys','Lỗi hệ thống'] };
+const badge = t => `<span class="badge ${BADGE[t][0]}">${BADGE[t][1]}</span>`;
+
+// Pending dùng trong SQL (theo quy trình nội bộ)
+const PENDING = {
+  VIETTEL: [57,59,0],
+  GPC: [204,110,100,101,102,103,1400,1401,1409,1416,1500,1503],
+  VMS: [99,1000,1001,2,3,4,5,6,7,8,9,10,11,12,13,1501,1504,-1],
+};
+const PENDING_SQL = {
+  VIETTEL: `SELECT * FROM data_sms
+WHERE dlvr_status IN (${PENDING.VIETTEL}) AND telco = 'VIETTEL' AND type = 'DATA_SPONSOR_API'
+ORDER BY id DESC`,
+  GPC: `SELECT * FROM data_sms
+WHERE dlvr_status IN (${PENDING.GPC})
+AND telco = 'GPC'
+ORDER BY id DESC`,
+  VMS: `SELECT * FROM data_sms
+WHERE dlvr_status IN (${PENDING.VMS})
+AND telco = 'VMS'
+ORDER BY id DESC`,
+};
+// Mã thất bại mặc định khi update
+const DEFAULT_FAIL = { GPC:'403', VIETTEL:'58', VMS:'15' };
+const findCode = (tbl, code) => CODES[tbl].find(r => r[0] === String(code).trim());
+
+// ===== Ngày giờ =====
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+const isoDay = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseDT = v => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}))?/.exec(v || '');
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0)) : null;
+};
+// Điều kiện khoảng thời gian dùng được index time_schedule. Đầu "Đến" được tính trọn ngày/giờ.
+function rangeCond(fromVal, toVal, hour = false) {
+  const a = parseDT(fromVal), b = parseDT(toVal);
+  if (!a || !b) return { err: 'Chọn thời gian Từ và Đến.' };
+  if (!hour) { a.setHours(0); b.setHours(0); }
+  if (a > b) return { err: 'Thời gian Từ đang lớn hơn Đến.' };
+  const e = new Date(b);
+  if (hour) e.setHours(e.getHours() + 1); else e.setDate(e.getDate() + 1);
+  const k = d => hour ? ymd(d) + pad(d.getHours()) : ymd(d);
+  return { sql: `time_schedule >= '${k(a)}' AND time_schedule < '${k(e)}'` };
+}
+const dayRange = (fromId, toId) => rangeCond($(fromId).value, $(toId).value);
+const oneDay = id => rangeCond($(id).value, $(id).value);
+
+// ===== Tiện ích =====
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+});
+function chips(groupId, onChange) {
+  const g = $(groupId);
+  g.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    g.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === c));
+    onChange();
+  });
+  return () => g.querySelector('.chip.active').dataset.v;
+}
+document.querySelectorAll('[data-copy]').forEach(btn => btn.onclick = async () => {
+  const txt = $(btn.dataset.copy).textContent;
+  const msg = btn.nextElementSibling;
+  if (!txt) return;
+  try { await navigator.clipboard.writeText(txt); }
+  catch { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  msg.textContent = 'Đã copy!'; setTimeout(() => msg.textContent = '', 1500);
+});
+const on = (ids, fn) => ids.forEach(id => ['input','change'].forEach(ev => $(id).addEventListener(ev, fn)));
+// Oracle giới hạn 1000 phần tử trong IN (ORA-01795) → tự chia nhóm
+function inCond(col, vals, quoted) {
+  const fmt = v => quoted ? q(v) : v;
+  const parts = [];
+  for (let i = 0; i < vals.length; i += 1000) parts.push(`${col} IN (${vals.slice(i, i + 1000).map(fmt).join(', ')})`);
+  return parts.length === 1 ? parts[0] : `(${parts.join('\n    OR ')})`;
+}
+function parseIds(text) {
+  return uniq(text.split(/[\s,;'"]+/).map(s => s.trim()).filter(s => /^\d+$/.test(s)));
+}
+function extractFromMessage(text) {
+  const ids = [];
+  for (const line of text.split(/\r?\n/)) {
+    const l = line.trim().replace(/['"`,;]+$/g, '');
+    if (!l) continue;
+    const m = l.match(/_(\d+)\s*$/) || l.match(/(\d+)\s*$/);
+    if (m) ids.push(m[1]);
+  }
+  return uniq(ids);
+}
+const normPhone = s => {
+  let d = s.replace(/\D/g, '');
+  if (d.startsWith('0')) d = '84' + d.slice(1);
+  else if (d.length === 9) d = '84' + d;
+  return d;
+};
+function parsePhones(text) {
+  return uniq(text.split(/[\s,;'"]+/).map(normPhone).filter(d => d.length >= 11 && d.length <= 12 && d.startsWith('84')));
+}
+
+const inList = ids => ids.map(i => `'${esc(i)}'`).join(',');
+
+// ===== TAB 1 =====
+function render1() {
+  const ids = extractFromMessage($('inp1').value);
+  $('count1').textContent = ids.length ? `Tìm thấy ${ids.length} ID` : '';
+  $('out1').textContent = !ids.length ? '' :
+    ids.length === 1
+      ? `select * from data_sms where api_request_id = '${ids[0]}'`
+      : `select * from data_sms where api_request_id in (${inList(ids)})`;
+}
+$('inp1').addEventListener('input', render1);
+$('inp1').addEventListener('paste', () => setTimeout(() => { render1(); document.querySelector('[data-copy="out1"]').click(); }, 0));
+$('clear1').onclick = () => { $('inp1').value = ''; render1(); };
+
+function renderQuick() {
+  const code = $('qCode').value.trim();
+  if (!code) { $('qOut').innerHTML = ''; return; }
+  const telco = $('qTelco').value, topup = $('qType').value === 'TOPUP';
+  const r = topup ? findCode('TOPUP', code) : findCode(telco, code);
+  if (r) { $('qOut').innerHTML = `${badge(r[2])} <b>${html(r[0])}</b> – ${html(r[1])}`; return; }
+  $('qOut').innerHTML = topup
+    ? `<span class="info">TOPUP DIEN THOAI: chỉ biết mã 0 = thành công. Mã ${html(code)} cần kiểm tra thêm với nhà mạng.</span>`
+    : `<span class="info">Không có mã ${html(code)} trong bảng mã ${TELCO_NAME[telco]}.</span>`;
+}
+on(['qTelco','qType','qCode'], renderQuick);
+
+// ===== TAB 2 =====
+const getTelco2 = chips('telco2', () => { fillFail(); render2(); });
+const getKind2 = chips('kind2', () => { fillFail(); render2(); });
+function fillFail() {
+  const t = getTelco2(), k = getKind2();
+  const opts = CODES[t].filter(r => r[2] === k);
+  $('fail2').innerHTML = opts.map(r => `<option value="${r[0]}">${r[0]} – ${html(r[1])}</option>`).join('');
+  if (k === 'fail') $('fail2').value = DEFAULT_FAIL[t];
+  $('warn2').dataset.kind = k;
+}
+function render2() {
+  const t = getTelco2();
+  const r = findCode(t, $('fail2').value);
+  const ids = parseIds($('inp2').value);
+  $('count2').textContent = ids.length ? `${ids.length} ID` : '';
+  if (!ids.length) {
+    $('out2').textContent = ''; $('pre2').textContent = '';
+    $('warn2').textContent = 'Chưa có ID – không sinh lệnh UPDATE để tránh update toàn bảng.';
+    return;
+  }
+  $('warn2').textContent = getKind2() === 'ok'
+    ? 'Lưu ý: chỉ update THÀNH CÔNG khi đã xác nhận với nhà mạng là thuê bao đã nhận data.' : '';
+  const where = `WHERE ${$('col2').value} IN (${inList(ids)})` +
+    ($('safe2').checked ? `\nAND telco = '${t}' AND dlvr_status IN (${PENDING[t]})` : '');
+  $('pre2').textContent = `SELECT * FROM data_sms\n${where}`;
+  $('out2').textContent =
+`UPDATE data_sms
+SET code_receive = '${esc(r[1])}', dlvr_status = ${r[0]}, time_receive = ${TIME}
+${where}`;
+}
+['inp2'].forEach(id => $(id).addEventListener('input', render2));
+['col2','fail2','safe2'].forEach(id => $(id).addEventListener('change', render2));
+$('fromT1').onclick = () => {
+  $('inp2').value = extractFromMessage($('inp1').value).join('\n');
+  $('col2').value = 'api_request_id';
+  render2();
+};
+
+// ===== TAB 3 =====
+const getTelco3 = chips('telco3', render3);
+function render3() {
+  const t = getTelco3();
+  $('out3').textContent = PENDING_SQL[t];
+  $('pendTbl').innerHTML = '<tr><th>Mã</th><th>Ý nghĩa</th></tr>' +
+    PENDING[t].map(c => {
+      const r = findCode(t, c);
+      return `<tr><td class="c">${c}</td><td>${r ? html(r[1]) : ''}</td></tr>`;
+    }).join('');
+}
+// ===== TAB 5 =====
+function render5() {
+  const r = dayRange('d5_from', 'd5_to');
+  $('warn5').textContent = r.err || '';
+  if (r.err) { $('out5').textContent = $('rate5').textContent = ''; return; }
+  const p = $('g5_partner').checked;
+  const OK = "code_receive = 'SUCCESS'", FAIL = "code_receive LIKE 'FAIL%'";
+  $('rate5').textContent =
+`SELECT telco,${p ? ' partner_name,' : ''}
+       COUNT(*) AS tong,
+       SUM(CASE WHEN ${OK} THEN 1 ELSE 0 END) AS thanh_cong,
+       SUM(CASE WHEN ${FAIL} THEN 1 ELSE 0 END) AS that_bai,
+       SUM(CASE WHEN ${OK} OR ${FAIL} THEN 0 ELSE 1 END) AS pending_khac,
+       ROUND(100 * SUM(CASE WHEN ${OK} THEN 1 ELSE 0 END) / COUNT(*), 2) AS ty_le_tc,
+       SUM(data_amt) AS tong_tien
+FROM data_sms
+WHERE ${r.sql}
+  AND ${DS}
+GROUP BY telco${p ? ', partner_name' : ''}
+ORDER BY telco${p ? ', partner_name' : ''};`;
+  const cr = $('g5_fail').checked ? "CASE WHEN code_receive LIKE 'FAIL%' THEN 'FAIL' ELSE code_receive END" : 'code_receive';
+  const grp = ['telco', 'type', ...(p ? ['partner_name'] : []), 'dlvr_status', cr];
+  $('out5').textContent =
+`SELECT ${grp.slice(0, -1).join(', ')},
+       ${cr === 'code_receive' ? 'code_receive' : cr + ' AS code_receive'},
+       COUNT(*) AS so_gd, SUM(data_amt) AS tong_tien
+FROM data_sms
+WHERE ${r.sql}
+GROUP BY ${grp.join(', ')}
+ORDER BY telco, so_gd DESC;`;
+}
+on(['d5_from','d5_to','g5_fail','g5_partner'], render5);
+
+// ===== TAB 6 =====
+function render6e() {
+  const s = $('eSearch').value.trim().toLowerCase();
+  const rows = CODES[$('eTelco').value].filter(r => !s || r[0].includes(s) || r[1].toLowerCase().includes(s));
+  const note = $('eTelco').value === 'VNM'
+    ? '<tr><td colspan="3" class="info">Tài liệu chưa có bảng mã Vietnamobile – các mã trên lấy từ dữ liệu thực tế.</td></tr>' : '';
+  $('eTbl').innerHTML = '<tr><th>Mã</th><th>Ý nghĩa</th><th>Loại</th></tr>' +
+    (rows.length ? rows.map(r => `<tr><td class="c">${html(r[0])}</td><td>${html(r[1])}</td><td>${badge(r[2])}</td></tr>`).join('')
+                 : '<tr><td colspan="3" class="info">Không tìm thấy</td></tr>') + note;
+}
+on(['eTelco','eSearch'], render6e);
+
+// ===== TAB 7: body nạp 11 số =====
+function renderBody() {
+  const phone = $('n_phone').value.trim();
+  const qty = $('n_qty').value.trim() || '1';
+  const digits = phone.replace(/\D/g, '');
+  $('warn6').textContent = phone && !(digits.length === 11 || (digits.startsWith('84') && digits.length === 12))
+    ? 'Số điện thoại không phải thuê bao 11 số.' : '';
+  $('out6').textContent = JSON.stringify({
+    tran_id: $('n_tran').value.trim() || 'id request',
+    cp_code: $('n_cp').value.trim() || 'account_id',
+    password: 'MAT_KHAU_DA_MA_HOA',
+    phone: phone || '01697157122',
+    scenario: $('n_scn').value.trim() || 'Kich ban',
+    data_pack: `${qty}x${$('n_pack').value}`,
+  }, null, 2);
+}
+on(['n_tran','n_cp','n_phone','n_scn','n_qty','n_pack'], renderBody);
+
+// ===== TAB 8 =====
+const PKGS = [['DW6H',1689],['DW8',1691],['DW12',1690],['DW20',1692],['DW36',1693],['DW110',1694],['DW145',1695],['DW165',1696],['5G36DW',1697],['5G85DW',1698],['5G15DW',1709]];
+const NIGHT = ['DW165','5G36DW','5G15DW'];
+$('pkgs7').innerHTML = PKGS.map(([n, id]) => `<label><input type="checkbox" value="${n}" checked> <b>${n}</b> <span class="info">${id}</span></label>`).join('');
+const selPk = () => { const s = new Set([...$('pkgs7').querySelectorAll('input:checked')].map(i => i.value)); return PKGS.filter(p => s.has(p[0])); };
+const setPk = names => { $('pkgs7').querySelectorAll('input').forEach(i => i.checked = names.includes(i.value)); renderPk(); };
+$('pkAll').onclick = () => setPk(PKGS.map(p => p[0]));
+$('pkNight').onclick = () => setPk(NIGHT);
+$('pkNone').onclick = () => setPk([]);
+$('pkgs7').addEventListener('change', () => renderPk());
+
+function renderMoney() {
+  const hour = $('s_gran').value === 'hour';
+  const r = rangeCond($('s_from').value, $('s_to').value, hour);
+  if (r.err) { $('out7a').textContent = ''; $('s_warn').textContent = r.err; return; }
+  $('s_warn').textContent = '';
+  const conds = [r.sql];
+  if ($('s_telco').value) conds.push(`telco = '${$('s_telco').value}'`);
+  if ($('s_type').value) conds.push(`type = ${q($('s_type').value)}`);
+  if ($('s_partner').value) conds.push(`partner_name = ${q($('s_partner').value)}`);
+  if ($('s_status').value === 'ok') conds.push("code_receive = 'SUCCESS'");
+  if ($('s_status').value === 'notok') conds.push("(code_receive IS NULL OR code_receive <> 'SUCCESS')");
+  const g = [];
+  if ($('sg_time').checked) g.push([`SUBSTR(time_schedule, 1, ${hour ? 10 : 8})`, hour ? 'gio' : 'ngay']);
+  if ($('sg_telco').checked) g.push(['telco', 'telco']);
+  if ($('sg_partner').checked) g.push(['partner_name', 'partner_name']);
+  if ($('sg_pkg').checked) g.push(['package_name', 'package_name']);
+  const sel = g.map(([e, a]) => e === a ? e : `${e} AS ${a}`);
+  const order = $('sg_time').checked ? g.map(x => x[1]).join(', ') : 'tong_tien DESC';
+  $('out7a').textContent =
+    `SELECT ${[...sel, 'COUNT(*) AS so_gd', 'SUM(data_amt) AS tong_tien'].join(',\n       ')}\nFROM data_sms\nWHERE ${conds.join('\n  AND ')}` +
+    (g.length ? `\nGROUP BY ${g.map(x => x[0]).join(', ')}\nORDER BY ${order}` : '') + ';';
+}
+on(['s_telco','s_type','s_partner','s_status','s_gran','s_from','s_to','sg_time','sg_telco','sg_partner','sg_pkg'], renderMoney);
+
+const getTarget7 = chips('target7', () => renderPk());
+function renderPk() {
+  const p = selPk();
+  const r = oneDay('c_date');
+  if (!p.length) {
+    ['pre7b','out7b','out7c'].forEach(id => $(id).textContent = '');
+    $('w7b').textContent = 'Chưa chọn gói – không sinh lệnh để tránh update toàn bảng.';
+    return;
+  }
+  $('w7b').textContent = '';
+  const ids = p.map(x => x[1]).join(', ');
+  const user = $('editUser7').value.trim();
+  $('pre7b').textContent = `SELECT id, package_name, telco, partner_name, is_active, edit_date, edit_user\nFROM package_telco\nWHERE id IN (${ids})\nORDER BY package_name;`;
+  $('out7b').textContent =
+`UPDATE package_telco
+SET partner_name = ${q(getTarget7())},
+    edit_date = ${TIME}${user ? `,\n    edit_user = ${q(user)}` : ''}
+WHERE id IN (${ids})
+  AND telco = 'VIETTEL';
+-- Kỳ vọng: ${p.length} rows updated, rồi mới chạy:
+-- COMMIT;`;
+  $('out7c').textContent = r.err ? '' :
+`SELECT SUBSTR(time_schedule, 1, 10) AS gio, package_name, partner_name,
+       COUNT(*) AS so_gd,
+       SUM(CASE WHEN code_receive = 'SUCCESS' THEN 1 ELSE 0 END) AS thanh_cong
+FROM data_sms
+WHERE ${r.sql}
+  AND telco = 'VIETTEL' AND ${DS}
+  AND ${inCond('package_name', p.map(x => x[0]), true)}
+GROUP BY SUBSTR(time_schedule, 1, 10), package_name, partner_name
+ORDER BY gio DESC, package_name;`;
+}
+on(['editUser7','c_date'], renderPk);
+
+function renderFail() {
+  const r = oneDay('f_date');
+  if (r.err) { $('out7d').textContent = ''; return; }
+  const p = $('f_partner').checked;
+  const NOT_OK = "CASE WHEN code_receive = 'SUCCESS' THEN 0 ELSE 1 END";
+  $('out7d').textContent =
+`SELECT package_name,${p ? ' partner_name,' : ''}
+       COUNT(*) AS tong,
+       SUM(CASE WHEN code_receive = 'SUCCESS' THEN 1 ELSE 0 END) AS thanh_cong,
+       SUM(${NOT_OK}) AS chua_tc,
+       ROUND(100 * SUM(${NOT_OK}) / COUNT(*), 2) AS ty_le_loi
+FROM data_sms
+WHERE ${r.sql}
+  AND telco = '${$('f_telco').value}' AND ${DS}${$('f_vol').checked ? '\n  AND data_vol <> 0' : ''}
+GROUP BY package_name${p ? ', partner_name' : ''}
+ORDER BY chua_tc DESC;`;
+}
+on(['f_telco','f_date','f_vol','f_partner'], renderFail);
+
+// ===== Khởi tạo =====
+{
+  const d = new Date(), today = isoDay(d);
+  ['d5_from','d5_to','c_date','f_date'].forEach(id => $(id).value = today);
+  $('s_from').value = today + 'T00:00'; $('s_to').value = today + 'T23:00';
+}
+render1(); fillFail(); render2(); render3(); render5(); render6e(); renderBody(); renderMoney(); renderPk(); renderFail();
+</script>
+</body>
+</html>

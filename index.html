@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Hữu Tuấn | VoIP &amp; Telecom Operations | CV</title>
+<meta name="description" content="CV của Nguyễn Hữu Tuấn - kỹ sư viễn thông, IT Support vận hành VoIP, FreeSWITCH, FusionPBX, SIP/RTP, SMS Brandname, Zalo ZNS tại TP. Hồ Chí Minh.">
+<meta name="theme-color" content="#10173a">
+<link rel="canonical" href="https://huutuan.cv/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Nguyễn Hữu Tuấn | VoIP &amp; Telecom Operations">
+<meta property="og:description" content="Vận hành VoIP, phân tích log SIP/RTP, đối soát CDR bằng SQL, tích hợp API và chatbot.">
+<meta property="og:url" content="https://huutuan.cv/">
+<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nguyễn Hữu Tuấn","url":"https://huutuan.cv/","jobTitle":"IT Support - VoIP & Telecom Operations","email":"mailto:tuan1822001@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Thủ Đức","addressRegion":"TP. Hồ Chí Minh","addressCountry":"VN"},"alumniOf":"Phân hiệu Trường Đại học Giao thông Vận tải tại TP. Hồ Chí Minh","knowsAbout":["VoIP","FreeSWITCH","FusionPBX","SIP","RTP","Linux","SQL","n8n"],"sameAs":["https://github.com/tuan1822001"]}</script>
+<style>
+:root{--bg:#10173a;--s:#18214d;--ln:#2d3a73;--tx:#eef0ff;--mu:#a9b1db;--sip:#ff7a90;--rtp:#4de1f0;--f:'Be Vietnam Pro',system-ui,sans-serif;--d:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 1rem/1.7 var(--f);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,25%),rgba(77,225,240,.13),transparent 60%),linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) 0 0/48px 48px}
+a{color:inherit}[hidden]{display:none!important}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--rtp);outline-offset:3px}
+#bar{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sip),var(--rtp));transform:scaleX(0);transform-origin:left;z-index:30}
+header{position:fixed;top:3px;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.9rem 6vw;background:linear-gradient(var(--bg),transparent)}
+header b{font:700 1.05rem var(--d)}
+nav{display:flex;gap:1.6rem;font-size:.9rem;color:var(--mu)}
+nav a{text-decoration:none;transition:color .2s}nav a:hover{color:var(--tx)}
+main,footer{position:relative;z-index:1}
+.hero{min-height:100svh;max-width:1240px;margin:auto;padding:7rem 6vw 3rem;display:grid;grid-template-columns:1fr 1.05fr;gap:3.5rem;align-items:center}
+h1{font:800 clamp(2.9rem,7.2vw,6rem)/.98 var(--d);letter-spacing:-.03em}
+.w{display:inline-block;overflow:hidden;padding:.2em .03em .12em;margin:-.2em 0 -.12em}
+.c{display:inline-block;transform:translateY(110%);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*45ms + 150ms)}
+@keyframes up{to{transform:none}}
+.role{font:600 clamp(1.1rem,2.2vw,1.5rem)/1.4 var(--d);color:var(--rtp);margin:1.6rem 0 1rem}
+.lead{color:var(--mu);max-width:34em}
+.cta{display:flex;gap:.8rem;margin-top:2rem;flex-wrap:wrap}
+.btn{padding:.75rem 1.3rem;border:1px solid var(--ln);border-radius:8px;text-decoration:none;font:500 .95rem var(--f);background:none;color:var(--tx);cursor:pointer;transition:border-color .2s,transform .2s}
+.btn.p{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.btn:hover{border-color:var(--rtp);transform:translateY(-2px)}
+.call{background:var(--s);border:1px solid var(--ln);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);animation:fade 1s .5s both}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}}
+.ln{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:.8rem 0;border-bottom:1px solid var(--ln);font:500 .78rem var(--m);color:var(--mu)}
+#lanes{padding:.4rem 0;background:linear-gradient(var(--ln),var(--ln)) 16.66% 0/1px 100% no-repeat,linear-gradient(var(--ln),var(--ln)) 50% 0/1px 100% no-repeat,linear-gradient(var(--ln),var(--ln)) 83.33% 0/1px 100% no-repeat}
+.row{position:relative;height:40px}
+.row b{position:absolute;left:var(--l);width:var(--w);top:2px;text-align:center;font:500 .72rem var(--m);opacity:0;transition:opacity .3s .25s}
+.row i{position:absolute;left:var(--l);width:var(--w);bottom:9px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.row[data-d=l] i{transform-origin:right}
+.row.on i{transform:scaleX(1)}.row.on b{opacity:1}
+.row i::after,.row[data-d=x] i::before{content:"";position:absolute;top:-4px;right:-1px;border:5px solid transparent;border-right:0;border-left:8px solid currentColor}
+.row[data-d=l] i::after{right:auto;left:-1px;border:5px solid transparent;border-left:0;border-right:8px solid currentColor}
+.row[data-d=x] i::before{right:auto;left:-1px;border:5px solid transparent;border-left:0;border-right:8px solid currentColor}
+i.sip{color:var(--sip)}i.rtp{color:var(--rtp);height:3px;background:repeating-linear-gradient(90deg,currentColor 0 8px,transparent 8px 16px);animation:flow .6s linear infinite}
+@keyframes flow{to{background-position:16px 0}}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.2rem;border-top:1px solid var(--ln);min-height:5.4rem;font-size:.88rem;color:var(--mu)}
+.note{margin-top:.8rem;font-size:.8rem;color:var(--mu)}
+.stats{max-width:1240px;margin:auto;padding:0 6vw;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.st{border-top:1px solid var(--ln);padding-top:1.2rem}
+.st b{display:block;font:800 clamp(2.4rem,5vw,4rem)/1 var(--d)}
+.st p{color:var(--mu);font-size:.88rem;margin-top:.5rem;max-width:16em}
+section{max-width:1240px;margin:auto;padding:7rem 6vw 0}
+h2{font:700 clamp(1.9rem,4vw,3rem)/1.1 var(--d);letter-spacing:-.02em;margin-bottom:2.5rem}
+.sk{display:grid;grid-template-columns:230px 1fr;gap:1rem 2rem;padding:1.3rem 1rem;border-top:1px solid var(--ln);background:radial-gradient(280px circle at var(--x,-999px) var(--y,-999px),rgba(77,225,240,.1),transparent 70%)}
+.sk h3{font:600 1.1rem var(--d)}
+.tg{display:flex;flex-wrap:wrap;gap:.5rem}
+.tg span{font:400 .78rem var(--m);padding:.25rem .7rem;border:1px solid var(--ln);border-radius:99px;color:var(--mu);transition:.2s}
+.tg span:hover{color:var(--tx);border-color:var(--rtp);transform:translateY(-2px)}
+.tl{position:relative;padding-left:2.2rem}
+.tl::before,.tl::after{content:"";position:absolute;left:0;top:.5rem;bottom:0;width:2px;background:var(--ln)}
+.tl::after{background:linear-gradient(var(--sip),var(--rtp));transform:scaleY(var(--p,0));transform-origin:top}
+.job{position:relative;padding-bottom:3.5rem}
+.job::before{content:"";position:absolute;left:-2.2rem;top:.55rem;width:12px;height:12px;margin-left:-5px;border-radius:50%;background:var(--bg);border:2px solid var(--rtp)}
+.jh{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;flex-wrap:wrap}
+.job h3{font:700 1.5rem var(--d)}
+.dt{font:400 .85rem var(--m);color:var(--rtp)}
+.ro{color:var(--mu);font-style:italic;margin:.2rem 0 1.2rem}
+.job ul{list-style:none;display:grid;gap:.75rem;max-width:62em}
+.job li{position:relative;padding-left:1.3rem;font-size:.95rem;color:#d3d8f5}
+.job li::before{content:"";position:absolute;left:0;top:.8em;width:.6rem;height:2px;background:var(--sip)}
+details ul{margin-top:.8rem}
+summary{list-style:none;cursor:pointer;color:var(--rtp);margin-top:1rem;font-size:.9rem;width:max-content}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Xem thêm 7 đầu việc"}details[open] summary::after{content:"Thu gọn"}
+.pj{display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:center;border:1px solid var(--ln);border-radius:14px;padding:2rem;background:var(--s)}
+.ring{position:relative;width:96px;height:96px;margin:auto;border-radius:50%;background:var(--rtp);display:grid;place-items:center;color:var(--bg)}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--rtp);animation:pulse 2.4s ease-out infinite}
+.ring::after{animation-delay:1.2s}
+@keyframes pulse{to{transform:scale(2.1);opacity:0}}
+.pj h3{font:700 1.4rem var(--d);margin-bottom:.4rem}.pj p{color:var(--mu);margin-bottom:1rem}
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.ed h3{font:700 1.3rem var(--d)}.ed p{color:var(--mu);margin-top:.3rem}
+.cr div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--ln)}
+.cr div:first-child{border-top:1px solid var(--ln)}
+.cr span{font:400 .85rem var(--m);color:var(--rtp)}
+.big{display:block;font:800 clamp(1.5rem,5.2vw,3.6rem)/1.1 var(--d);text-decoration:none;word-break:break-all;letter-spacing:-.02em;transition:color .2s}
+.big:hover{color:var(--rtp)}
+.ct{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.ref{margin-top:2.5rem;color:var(--mu);font-size:.9rem;max-width:42em}
+footer{max-width:1240px;margin:auto;padding:5rem 6vw 2.5rem;color:var(--mu);font-size:.85rem}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,200%);background:var(--tx);color:var(--bg);padding:.6rem 1.2rem;border-radius:8px;transition:transform .3s;z-index:40;font-size:.9rem}
+#toast.show{transform:translate(-50%,0)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:6.5rem}.sk,.pj,.ed{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){nav a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.c{transform:none}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><b>Nguyễn Hữu Tuấn</b><nav><a href="#skills">Kỹ năng</a><a href="#exp">Kinh nghiệm</a><a href="#project">Dự án</a><a href="#contact">Liên hệ</a></nav></header>
+<main>
+<div class="hero">
+ <div>
+  <h1 id="nm" aria-label="Nguyễn Hữu Tuấn">Nguyễn Hữu Tuấn</h1>
+  <p class="role">IT Support, vận hành VoIP và hạ tầng viễn thông</p>
+  <p class="lead">Kỹ sư Kỹ thuật Viễn thông vận hành VoIP, SMS Brandname và Zalo ZNS/ZBS trên Linux. Đọc log SIP/RTP để tìm nguyên nhân sự cố, đối soát CDR bằng SQL, và đang hướng tới System Administration và hạ tầng VoIP.</p>
+  <div class="cta"><a class="btn p" href="#exp">Xem kinh nghiệm</a><a class="btn" href="Nguyen_Huu_Tuan_CV_Refined.docx" download>Tải CV</a></div>
+ </div>
+ <div>
+  <div class="call">
+   <div class="ln"><span>Softphone</span><span>FreeSWITCH</span><span>Nhà mạng</span></div>
+   <div id="lanes"></div>
+   <div class="ft"><p id="cap">&nbsp;</p><button class="btn" id="re" hidden>Phát lại</button></div>
+  </div>
+  <p class="note">Mô phỏng một cuộc gọi SIP, kiểu luồng tôi đọc hằng ngày trong sngrep. Di chuột vào từng dòng để đọc giải thích.</p>
+ </div>
+</div>
+
+<div class="stats">
+ <div class="st rv"><b><span data-n="20">20</span>+</b><p>khách hàng doanh nghiệp được đối soát SMS/Voice hàng tháng</p></div>
+ <div class="st rv"><b><span data-n="56">56</span></b><p>test case cho hệ thống tuyển sinh đa trường trên Zalo MiniApp</p></div>
+ <div class="st rv"><b><span data-n="3">3</span></b><p>năm làm VoIP và vận hành dịch vụ viễn thông</p></div>
+ <div class="st rv"><b><span data-n="4">4</span></b><p>chứng chỉ: Linux LPI-1, VoIP Advanced, VoIP Admin, tiếng Anh B2</p></div>
+</div>
+
+<section id="skills">
+ <h2>Kỹ năng</h2>
+ <div class="sk"><h3>VoIP và tổng đài</h3><div class="tg"><span>FreeSWITCH</span><span>FusionPBX</span><span>Dialplan</span><span>SIP</span><span>RTP/RTCP</span><span>SIP Trunk</span><span>sngrep</span><span>Homer</span><span>Sao lưu ghi âm và CDR</span></div></div>
+ <div class="sk"><h3>Linux và hạ tầng</h3><div class="tg"><span>Ubuntu</span><span>Debian</span><span>Nginx</span><span>iptables/nftables</span><span>VMware</span><span>Xử lý sự cố máy trạm</span></div></div>
+ <div class="sk"><h3>Mạng máy tính</h3><div class="tg"><span>TCP/IP</span><span>LAN/Wi-Fi</span><span>Router</span><span>Switch</span><span>Access Point</span><span>Đi dây mạng văn phòng</span></div></div>
+ <div class="sk"><h3>Dịch vụ viễn thông</h3><div class="tg"><span>SMS Brandname/API</span><span>Voice Brandname</span><span>Zalo OA</span><span>ZNS/ZBS</span><span>Zalo MiniApp</span><span>Data Topup</span></div></div>
+ <div class="sk"><h3>Dữ liệu và giám sát</h3><div class="tg"><span>SQL Oracle</span><span>PostgreSQL</span><span>SQL Developer</span><span>Excel</span><span>Grafana</span></div></div>
+ <div class="sk"><h3>API và tự động hóa</h3><div class="tg"><span>JSON/REST API</span><span>Postman</span><span>Kiểm thử API/UI</span><span>n8n</span><span>Chatbot AI</span></div></div>
+ <div class="sk"><h3>Công cụ vận hành</h3><div class="tg"><span>CRM/ticketing</span><span>HRM</span><span>Soạn tài liệu, đào tạo</span><span>Hỗ trợ presale</span></div></div>
+</section>
+
+<section id="exp">
+ <h2>Kinh nghiệm làm việc</h2>
+ <div class="tl" id="tl">
+  <div class="job rv">
+   <div class="jh"><h3>CONEK Telecom</h3><span class="dt">2024 - Nay</span></div>
+   <p class="ro">IT Support, vận hành hệ thống</p>
+   <ul>
+    <li>Vận hành và hỗ trợ kỹ thuật SMS Brandname, ZNS/ZBS, VoIP, Zalo MiniApp; phân loại mức độ ảnh hưởng và theo dõi xử lý qua CRM/ticket theo SLA.</li>
+    <li>Phân tích log cuộc gọi và tin nhắn, truy vết SIP/RTP và thông tin đầu số để khoanh vùng nguyên nhân; phối hợp nhà mạng, đối tác xử lý sự cố đầu cuối.</li>
+    <li>Đối soát sản lượng SMS/Voice hàng tháng cho hơn 20 khách hàng doanh nghiệp, chủ yếu chứng khoán và ngân hàng, bằng SQL (Oracle, PostgreSQL) và Excel.</li>
+    <li>Triển khai chatbot AI trên Zalo OA bằng n8n cho doanh nghiệp kinh doanh xe máy: khảo sát nhu cầu, thiết kế luồng tư vấn và đặt lịch dịch vụ, chạy thử và tinh chỉnh trước khi bàn giao.</li>
+    <li>Kiểm thử API bằng Postman và giao diện cho SMS/ZNS/VoIP, Zalo MiniApp; xây dựng bộ 56 test case cho hệ thống quản lý tuyển sinh đa trường trên Zalo MiniApp.</li>
+   </ul>
+   <details><summary></summary>
+    <ul>
+     <li>Sao lưu định kỳ dữ liệu ghi âm và CDR cho khách hàng sử dụng tổng đài VoIP.</li>
+     <li>Chuẩn hóa thao tác đối soát CDR: xác định đúng kỳ cước, áp dụng quy tắc tính cước theo block, kiểm tra công thức liên kết dữ liệu để hạn chế sai lệch.</li>
+     <li>Đối soát giao dịch Data Topup theo ngày/tuần/tháng với đối tác thanh toán và nhà mạng; xử lý khiếu nại và cập nhật giao dịch bổ sung.</li>
+     <li>Xây dựng công cụ web nội bộ bằng HTML và SQL để tra cứu dữ liệu SMS và Data Topup.</li>
+     <li>Triển khai và cấu hình Zalo OA/ZNS/ZBS: khai báo template, khởi tạo OA, chuẩn bị hồ sơ SMS Brandname và hồ sơ đăng ký số Brandname tổng đài với nhà mạng.</li>
+     <li>Quản trị tài khoản, phân quyền, hỗ trợ email và onboarding nhân sự; triển khai mạng nội bộ, xử lý sự cố máy tính/máy in; đào tạo nhân viên mới và thực tập sinh.</li>
+     <li>Soạn tài liệu hướng dẫn, hỗ trợ kỹ thuật presale và hướng dẫn khách hàng/nhân viên khai thác hệ thống.</li>
+    </ul>
+   </details>
+  </div>
+  <div class="job rv">
+   <div class="jh"><h3>Công ty TNHH Giải pháp Viễn thông TEL4VN</h3><span class="dt">2023 - 2024</span></div>
+   <p class="ro">Technical Support</p>
+   <ul>
+    <li>Cấu hình và triển khai tổng đài VoIP bằng FreeSWITCH cho doanh nghiệp vừa và nhỏ: khảo sát nhu cầu, thiết lập Dialplan và cấu hình SIP Trunk.</li>
+    <li>Hỗ trợ vận hành dịch vụ VoIP; phân tích gói tin và log SIP/RTP để xử lý sự cố đăng ký, thiết lập cuộc gọi và chất lượng thoại.</li>
+    <li>Hỗ trợ kỹ thuật và sản phẩm cho các phòng ban nội bộ; phối hợp triển khai các hoạt động cải thiện chất lượng dịch vụ.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="project">
+ <h2>Dự án cá nhân</h2>
+ <div class="pj rv">
+  <div class="ring"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div>
+  <div><h3>Ứng dụng Android SIP Softphone</h3><p>Đăng ký tài khoản SIP, nhận cuộc gọi đến và nhận push notification.</p><div class="tg"><span>Kotlin</span><span>Linphone SDK</span><span>Firebase</span></div></div>
+ </div>
+</section>
+
+<section>
+ <h2>Học vấn và chứng chỉ</h2>
+ <div class="ed">
+  <div><h3>Kỹ sư Kỹ thuật Viễn thông</h3><p>Phân hiệu Trường Đại học Giao thông Vận tải tại TP. Hồ Chí Minh, 2019 - 2024</p></div>
+  <div class="cr"><div>Linux LPI-1<span>2024</span></div><div>VoIP Advanced<span>2024</span></div><div>Tiếng Anh B2, chuyên ngành Viễn thông<span>2024</span></div><div>VoIP Admin<span>2023</span></div></div>
+ </div>
+</section>
+
+<section id="contact">
+ <h2>Liên hệ</h2>
+ <a class="big" href="mailto:tuan1822001@gmail.com">tuan1822001@gmail.com</a>
+ <div class="ct">
+  <button class="btn p" id="cp">Sao chép email</button>
+  <a class="btn" href="tel:0703958648">0703 958 648</a>
+  <a class="btn" href="https://github.com/tuan1822001" target="_blank" rel="noopener">GitHub</a>
+ </div>
+ <p class="ref">Thủ Đức, TP. Hồ Chí Minh. Người tham chiếu: ông Nguyễn Quốc Huy, Giám đốc Công ty TNHH TEL4VN; thông tin liên hệ cung cấp khi có yêu cầu.</p>
+</section>
+</main>
+<footer>© 2026 Nguyễn Hữu Tuấn</footer>
+<div id="toast" role="status"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let k=0;$('#nm').innerHTML=$('#nm').textContent.trim().split(' ').map(w=>'<span class="w">'+Array.from(w).map(c=>`<span class="c" style="--i:${k++}">${c}</span>`).join('')+'</span>').join(' ');
+const P={a:16.66,b:50,c:83.33},
+S=[['a','b','INVITE','sip','Softphone gửi INVITE tới FreeSWITCH để xin thiết lập cuộc gọi.'],
+['b','a','100 Trying','sip','FreeSWITCH báo đã nhận yêu cầu và đang xử lý.'],
+['b','c','INVITE','sip','FreeSWITCH chuyển cuộc gọi ra nhà mạng qua SIP Trunk.'],
+['c','b','180 Ringing','sip','Đầu bên kia đang đổ chuông.'],
+['c','b','200 OK','sip','Bên nhận đã bắt máy.'],
+['b','a','200 OK','sip','Kết quả được chuyển về cho Softphone.'],
+['a','b','ACK','sip','Softphone xác nhận, cuộc gọi chính thức được thiết lập.'],
+['a','c','RTP/RTCP','rtp','Âm thanh bắt đầu chạy. Mất tiếng một chiều hay méo tiếng thường phải điều tra ở đoạn này.']],
+L=$('#lanes'),cap=$('#cap'),re=$('#re');let T=[];
+L.innerHTML=S.map(([f,t,l,c])=>{const a=P[f],b=P[t];return `<div class="row" data-d="${c=='rtp'?'x':a<b?'r':'l'}" style="--l:${Math.min(a,b)}%;--w:${Math.abs(a-b)}%"><b>${l}</b><i class="${c}"></i></div>`}).join('');
+const R=$$('.row',L);
+R.forEach((r,i)=>r.addEventListener('mouseenter',()=>{if(r.classList.contains('on'))cap.textContent=S[i][4]}));
+function play(){T.forEach(clearTimeout);T=[];R.forEach(r=>r.classList.remove('on'));re.hidden=true;
+R.forEach((r,i)=>T.push(setTimeout(()=>{r.classList.add('on');cap.textContent=S[i][4];if(i==R.length-1)re.hidden=false},rm?0:800+700*i)))}
+re.onclick=play;play();
+function cnt(el){const n=+el.dataset.n;if(rm)return;const t0=performance.now();(function f(t){const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('in');$$('[data-n]',e.target).forEach(cnt)}}),{threshold:.2});
+$$('.rv').forEach(e=>io.observe(e));
+const bar=$('#bar'),tl=$('#tl');
+function sc(){const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`;const r=tl.getBoundingClientRect();tl.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height)))}
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
+addEventListener('pointermove',e=>{const s=document.documentElement.style;s.setProperty('--mx',e.clientX+'px');s.setProperty('--my',e.clientY+'px')});
+$$('.sk').forEach(e=>e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect();e.style.setProperty('--x',v.clientX-r.left+'px');e.style.setProperty('--y',v.clientY-r.top+'px')}));
+const tt=$('#toast');function toast(m){tt.textContent=m;tt.classList.add('show');setTimeout(()=>tt.classList.remove('show'),2200)}
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText('tuan1822001@gmail.com');toast('Đã sao chép email')}catch(e){toast('Không sao chép được, hãy bấm vào địa chỉ email')}};
+</script>
+</body>
+</html>
